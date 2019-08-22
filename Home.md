@@ -1,8 +1,7 @@
-#### Descriptions of the Hume Machine Reading system
-- [Overview] (overview)
+### Overview
 
-#### Running Hume
-- [Quickstart] (quickstart)
+Hume is BBN's Machine Reading system developed under DARPA World Modelers program.
 
-#### Output format
-- [JSON-LD] (json-ld)
+### Quickstart
+
+### Output format (JSON-LD)
