@@ -1,1 +1,0 @@
-Hume is BBN's Machine Reading system developed under DARPA World Modelers program. 
