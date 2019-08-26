@@ -1,8 +1,4 @@
-### 1. Overview
-
-Hume is BBN's Machine Reading system developed under DARPA World Modelers program.
-
-### 2. Output format (JSON-LD)
+### Output format (JSON-LD)
 
 Hume's JSON-LD output format is described in the following tables. This format is developed jointly with University of Arizona, so the format is similar to https://github.com/clulab/eidos/wiki/JSON-LD. However, there are a couple of differences that we highlight in bold font.
 
