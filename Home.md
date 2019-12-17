@@ -112,7 +112,7 @@ Hume's JSON-LD output format is described in the following tables. This format i
 |genericity||Specific if it is a singular occurrence at a particular place and time, or a finite set of such occurrences. All other Events are Generic.|
 |tense|||
 |direction_of_change|"Unspecified" "Increase" "Decrease"||
-|magnitude|float|Intensity of the event or factor. The higher the more intense.|
+|magnitude|float|Intensity of the event. Scores range from 0 to 1. For instance, "low rainfall" and "high rainfall" are low magnitude and high magnitude respectively.|
 
 #### <a id="Extractionsubclass">Extraction subclass table</a>
 
