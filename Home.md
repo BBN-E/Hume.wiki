@@ -51,6 +51,9 @@ Hume's JSON-LD output format is described in the following tables. This format i
 |<a id="TimeValueMention">TimeValueMention</a>|@type|"TimeValueMention"||
 ||text|string||
 ||provenance|[Provenance]||
+|<a id="PropertyMention">PropertyMention</a>|@type|"PropertyMention"||
+||text|string||
+||provenance|[Provenance]||
 |<a id="Count">Count</a>|@type|"Count"|A count is typed|
 ||@id|IRI|and provided with an ID.|
 ||value|double|It has a numeric value,|
@@ -79,6 +82,8 @@ Hume's JSON-LD output format is described in the following tables. This format i
 ||||**"has_end_time"**||
 ||||**"has_duration"**||
 |||**"has_artifact"**|||
+|||**"has_theme"**|||
+|||**"has_property"**|||
 |"relation"|||Link between concepts|
 ||"causation"||This is a directed relation.|
 |||"source"|This source may appear multiple times.|
@@ -116,66 +121,74 @@ Hume's JSON-LD output format is described in the following tables. This format i
 
 #### <a id="Extractionsubclass">Extraction subclass table</a>
 
-| Extraction type 	| Extraction subtype                                                                          	| hume type          	| Property      	| Type                                                                                        	| Description                      	|
-|-----------------	|---------------------------------------------------------------------------------------------	|--------------------	|---------------	|---------------------------------------------------------------------------------------------	|----------------------------------	|
-| "concept"       	| "entity"                                                                                    	| EntityMention      	| @type         	| "Extraction"                                                                                	|                                  	|
-|                 	|                                                                                             	|                    	| @id           	| IRI                                                                                         	|                                  	|
-|                 	|                                                                                             	|                    	| type          	| "concept"                                                                                   	|                                  	|
-|                 	|                                                                                             	|                    	| subtype       	| "entity"                                                                                    	|                                  	|
-|                 	|                                                                                             	|                    	| labels        	| ["Entity"]                                                                                  	|                                  	|
-|                 	|                                                                                             	|                    	| text          	| string                                                                                      	|                                  	|
-|                 	|                                                                                             	|                    	| counts        	| [<a href="#Count">Count</a>]                                                                                     	| Optional                         	|
-|                 	|                                                                                             	|                    	| geoname_id    	| string                                                                                      	| Optional                         	|
-|                 	|                                                                                             	|                    	| canonicalName 	| string                                                                                      	| Optional                         	|
-|                 	|                                                                                             	|                    	| grounding     	| [<a href="#Grounding">Grounding</a>]                                                                                 	|                                  	|
-|                 	|                                                                                             	|                    	| provenance    	| [<a href="#Provenance">Provenance</a>]                                                                                	|                                  	|
-| "relation"      	| "coreference"                                                                               	| Entity             	| @type         	| "Extraction"                                                                                	|                                  	|
-|                 	|                                                                                             	|                    	| @id           	| IRI                                                                                         	|                                  	|
-|                 	|                                                                                             	|                    	| type          	| "relation"                                                                                  	|                                  	|
-|                 	|                                                                                             	|                    	| subtype       	| "coreference"                                                                               	|                                  	|
-|                 	|                                                                                             	|                    	| labels        	| ["DirectedRelation"]                                                                        	|                                  	|
-|                 	|                                                                                             	|                    	| arguments     	| [<a href="#Argument">Argument</a>]                                                                                  	|                                  	|
-| "concept"       	| "event"                                                                                     	| EventGroup         	| @type         	| "Extraction"                                                                                	|                                  	|
-|                 	|                                                                                             	|                    	| @id           	| IRI                                                                                         	|                                  	|
-|                 	|                                                                                             	|                    	| type          	| "concept"                                                                                   	|                                  	|
-|                 	|                                                                                             	|                    	| subtype       	| "event"                                                                                     	|                                  	|
-|                 	|                                                                                             	|                    	| labels        	| ["EventGroup"]                                                                              	|                                  	|
-|                 	|                                                                                             	|                    	| grounding     	| [<a href="#Grounding">Grounding</a>]                                                                                 	| Hard-coded to event group node   	|
-| "relation"      	| "unification"                                                                               	| EventGroupToEvent  	| @type         	| "Extraction"                                                                                	|                                  	|
-|                 	|                                                                                             	|                    	| @id           	| IRI                                                                                         	|                                  	|
-|                 	|                                                                                             	|                    	| type          	| "relation"                                                                                  	|                                  	|
-|                 	|                                                                                             	|                    	| subtype       	| "unification"                                                                               	|                                  	|
-|                 	|                                                                                             	|                    	| arguments     	| [<a href="#Argument">Argument</a>]                                                                                  	|                                  	|
-| "relation"      	| "causation"\|\|<br>"precondition"\|\|<br>"prevention"\|\|<br>"catalyst"\|\|<br>"mitigation",\|\|<br>"temporallyPrecedes"  	| EventEventRelation 	| @type         	| "Extraction"                                                                                	|                                  	|
-|                 	|                                                                                             	|                    	| @id           	| IRI                                                                                         	|                                  	|
-|                 	|                                                                                             	|                    	| type          	| "relation"                                                                                  	|                                  	|
-|                 	|                                                                                             	|                    	| subtype       	| "causation"\|\|<br>"precondition"\|\|<br>"prevention"\|\|<br>"catalyst"\|\|<br>"mitigation",\|\|<br>"temporallyPrecedes" 	|                                  	|
-|                 	|                                                                                             	|                    	| labels        	| ["DirectedRelation"]                                                                        	|                                  	|
-|                 	|                                                                                             	|                    	| arguments     	| [<a href="#Argument">Argument</a>]                                                                                  	|                                  	|
-|                 	|                                                                                             	|                    	| provenance    	| [Provenance]                                                                                	|                                  	|
-| "concept"       	| "entity"                                                                                    	| TimeValueMention   	| @type         	| "Extraction"                                                                                	|                                  	|
-|                 	|                                                                                             	|                    	| @id           	| IRI                                                                                         	|                                  	|
-|                 	|                                                                                             	|                    	| type          	| "concept"                                                                                   	|                                  	|
-|                 	|                                                                                             	|                    	| subtype       	| "entity"                                                                                    	|                                  	|
-|                 	|                                                                                             	|                    	| labels        	| ["Entity"]                                                                                  	|                                  	|
-|                 	|                                                                                             	|                    	| canonicalName 	| string                                                                                      	|                                  	|
-|                 	|                                                                                             	|                    	| grounding     	| [<a href="#Grounding">Grounding</a>]                                                                                 	| Hard-coded to "/wm/concept/time" 	|
-|                 	|                                                                                             	|                    	| text          	| string                                                                                      	|                                  	|
-|                 	|                                                                                             	|                    	| mentions      	| [<a href="#TimeValueMention">TimeValueMention</a>]                                                                          	|                                  	|
-|                 	|                                                                                             	|                    	| timeInterval  	| [<a href="#TimeInterval">TimeInterval</a>]                                                                              	| Optional                         	|
-| "concept"       	| "event"                                                                                     	| EventMention       	| @type         	| "Extraction"                                                                                	|                                  	|
-|                 	|                                                                                             	|                    	| @id           	| IRI                                                                                         	|                                  	|
-|                 	|                                                                                             	|                    	| type          	| "concept"                                                                                   	|                                  	|
-|                 	|                                                                                             	|                    	| subtype       	| "event"                                                                                     	|                                  	|
-|                 	|                                                                                             	|                    	| labels        	| ["Event"]                                                                                   	|                                  	|
-|                 	|                                                                                             	|                    	| trigger       	| Trigger                                                                                     	|                                  	|
-|                 	|                                                                                             	|                    	| provenance    	| [<a href="#Provenance">Provenance</a>]                                                                                	|                                  	|
-|                 	|                                                                                             	|                    	| arguments     	| [<a href="#Argument">Argument</a>]                                                                                  	|                                  	|
-|                 	|                                                                                             	|                    	| states        	| [<a href="#State">State</a>]                                                                                     	|                                  	|
-|                 	|                                                                                             	|                    	| text          	| string                                                                                      	|                                  	|
-|                 	|                                                                                             	|                    	| canonicalName 	| string,same as text                                                                         	|                                  	|
-|                 	|                                                                                             	|                    	| grounding     	| [<a href="#Grounding">Grounding</a>]                                                                                 	|                                  	|
-|                 	|                                                                                             	|                    	| head text     	| string or "NA"                                                                              	|                                  	|
+| Extraction type | Extraction subtype | hume type | Property | Type | Description |
+|-|-|-|-|-|-|
+| "concept" | "entity" | EntityMention | @type | "Extraction" |  |
+|  |  |  | @id | IRI |  |
+|  |  |  | type | "concept" |  |
+|  |  |  | subtype | "entity" |  |
+|  |  |  | labels | ["Entity"] |  |
+|  |  |  | text | string |  |
+|  |  |  | counts | [Count] | Optional |
+|  |  |  | geoname_id | string | Optional |
+|  |  |  | canonicalName | string | Optional |
+|  |  |  | grounding | [Grounding] |  |
+|  |  |  | provenance | [Provenance] |  |
+| "relation" | "coreference" | Entity | @type | "Extraction" |  |
+|  |  |  | @id | IRI |  |
+|  |  |  | type | "relation" |  |
+|  |  |  | subtype | "coreference" |  |
+|  |  |  | labels | ["DirectedRelation"] |  |
+|  |  |  | arguments | [Argument] |  |
+| "concept" | "event" | EventGroup | @type | "Extraction" |  |
+|  |  |  | @id | IRI |  |
+|  |  |  | type | "concept" |  |
+|  |  |  | subtype | "event" |  |
+|  |  |  | labels | ["EventGroup"] |  |
+|  |  |  | grounding | [Grounding] | Hard-coded to event group node |
+| "relation" | "unification" | EventGroupToEvent | @type | "Extraction" |  |
+|  |  |  | @id | IRI |  |
+|  |  |  | type | "relation" |  |
+|  |  |  | subtype | "unification" |  |
+|  |  |  | arguments | [Argument] |  |
+| "relation" | "causation"\|\| "precondition"\|\| "prevention"\|\| "catalyst"\|\| "mitigation",\|\| "temporallyPrecedes" | EventEventRelation | @type | "Extraction" |  |
+|  |  |  | @id | IRI |  |
+|  |  |  | type | "relation" |  |
+|  |  |  | subtype | "causation"\|\| "precondition"\|\| "prevention"\|\| "catalyst"\|\| "mitigation",\|\| "temporallyPrecedes" |  |
+|  |  |  | labels | ["DirectedRelation"] |  |
+|  |  |  | arguments | [Argument] |  |
+|  |  |  | provenance | [Provenance] |  |
+| "concept" | "entity" | TimeValueMention | @type | "Extraction" |  |
+|  |  |  | @id | IRI |  |
+|  |  |  | type | "concept" |  |
+|  |  |  | subtype | "entity" |  |
+|  |  |  | labels | ["Entity"] |  |
+|  |  |  | canonicalName | string |  |
+|  |  |  | grounding | [Grounding] | Hard-coded to "/wm_compositional/time" |
+|  |  |  | text | string |  |
+|  |  |  | mentions | [TimeValueMention] |  |
+|  |  |  | timeInterval | [TimeInterval] | Optional |
+| "concept" | "entity" | PropertyMention | @type | "Extraction" |  |
+|  |  |  | @id | IRI |  |
+|  |  |  | type | "concept" |  |
+|  |  |  | subtype | "entity" |  |
+|  |  |  | labels | ["Entity"] |  |
+|  |  |  | canonicalName | string |  |
+|  |  |  | grounding | [Grounding] | "/wm/property/*" |
+|  |  |  | mentions | [PropertyMention] |  |
+| "concept" | "event" | EventMention | @type | "Extraction" |  |
+|  |  |  | @id | IRI |  |
+|  |  |  | type | "concept" |  |
+|  |  |  | subtype | "event" |  |
+|  |  |  | labels | ["Event"] |  |
+|  |  |  | trigger | Trigger |  |
+|  |  |  | provenance | [Provenance] |  |
+|  |  |  | arguments | [Argument] |  |
+|  |  |  | states | [State] |  |
+|  |  |  | text | string |  |
+|  |  |  | canonicalName | string,same as text |  |
+|  |  |  | grounding | [Grounding] |  |
+|  |  |  | head text | string or "NA" |  |
 
 This example shows a valid JSON-LD, generated by running Hume over the sentence "Hunger caused displacement in South Sudan in 2018."
 
